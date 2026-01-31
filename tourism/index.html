@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Assam - Preserving Assam's Culture, Tribes & Living Heritage</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Explore Assam</h2>
+            <button class="close-btn" id="closeSidebar">&times;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="explore">Explore Assam</a>
+            <a href="#" class="nav-link" data-page="protect">Protect Our Culture</a>
+            <a href="#" class="nav-link" data-page="reports">Reports</a>
+            <div class="theme-toggle-container">
+                <span>Light Mode</span>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </label>
+                <span>Dark Mode</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Header with Hamburger Menu -->
+        <header class="site-header">
+            <div class="container">
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="logo">Explore Assam</h1>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content container">
+                <h1 class="hero-title">Preserving Assam's Culture, Tribes & Living Heritage</h1>
+                
+                <div class="hero-moto">
+                    <p class="moto-text">
+                        Explore Assam is a digital platform dedicated to showcasing Assam's hidden gems, 
+                        indigenous tribes, and rich cultural heritage while promoting responsible and sustainable tourism.
+                    </p>
+                </div>
+                
+                <div class="hero-aim">
+                    <div class="aim-points">
+                        <div class="aim-point">
+                            <i class="fas fa-mountain"></i>
+                            <p>To promote lesser-known destinations and encourage eco-friendly tourism</p>
+                        </div>
+                        <div class="aim-point">
+                            <i class="fas fa-people-group"></i>
+                            <p>To preserve tribal culture, traditions, and heritage</p>
+                        </div>
+                        <div class="aim-point">
+                            <i class="fas fa-hands-helping"></i>
+                            <p>To empower local communities by making their culture visible</p>
+                        </div>
+                        <div class="aim-point">
+                            <i class="fas fa-shield-alt"></i>
+                            <p>To enable tourists to travel responsibly and protect Assam's natural and cultural treasures</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="exploreBtn">
+                        <i class="fas fa-compass"></i> Explore Assam
+                    </button>
+                    <button class="btn btn-secondary" id="protectBtn">
+                        <i class="fas fa-heart"></i> Protect Our Culture
+                    </button>
+                </div>
+                
+                <div class="mission-tags">
+                    <span class="tag"><i class="fas fa-leaf"></i> Sustainable Tourism</span>
+                    <span class="tag"><i class="fas fa-landmark"></i> Cultural Preservation</span>
+                    <span class="tag"><i class="fas fa-map-marked-alt"></i> Hidden Destinations</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Destinations Preview -->
+        <section class="featured-destinations">
+            <div class="container">
+                <h2 class="section-title">Discover Hidden Treasures</h2>
+                <p class="section-subtitle">Lesser-known destinations that showcase Assam's authentic beauty</p>
+                <div class="destinations-grid" id="destinationsPreview">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline" id="viewAllDestinations">View All Destinations</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cultural Protection Banner -->
+        <section class="protection-banner">
+            <div class="container">
+                <div class="banner-content">
+                    <h3>Help Us Protect Assam's Heritage</h3>
+                    <p>Report any cultural or environmental destruction you witness during your travels</p>
+                    <button class="btn btn-warning" id="reportDestructionBtn">
+                        <i class="fas fa-exclamation-triangle"></i> Report Destruction
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Explore Assam</h4>
+                        <p>Promoting responsible tourism while preserving our rich cultural heritage and natural beauty.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#" data-page="explore">Destinations</a></li>
+                            <li><a href="#" data-page="protect">Protection Guidelines</a></li>
+                            <li><a href="#" data-page="reports">View Reports</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Sustainability Commitment</h4>
+                        <p>Every visit contributes to community welfare and environmental conservation.</p>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Explore Assam. All rights reserved. | Promoting Sustainable Tourism</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Report Destruction Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Report Cultural/Environmental Destruction</h3>
+                <span class="close-modal" id="closeModal">&times;</span>
+            </div>
+            <form class="report-form" id="reportForm">
+                <div class="form-group">
+                    <label for="placeName">Place Name *</label>
+                    <input type="text" id="placeName" name="placeName" required>
+                </div>
+                <div class="form-group">
+                    <label for="description">Description of Destruction *</label>
+                    <textarea id="description" name="description" rows="4" required placeholder="Describe what you witnessed..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="photoUpload">Photo Evidence (Optional)</label>
+                    <input type="file" id="photoUpload" name="photoUpload" accept="image/*">
+                    <small>Upload photos to support your report</small>
+                </div>
+                <div class="anonymous-note">
+                    <i class="fas fa-user-secret"></i>
+                    <p>This report will be submitted anonymously. No personal information required.</p>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="cancelReport">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="toast" id="toastMessage">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastText">Report submitted successfully!</span>
+        </div>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="pages-container">
+        <!-- Explore Assam Page -->
+        <div class="page" id="explorePage" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Explore Assam</h1>
+                    <p>Discover 12 hidden destinations that showcase our authentic culture and natural beauty</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="destinations-grid" id="allDestinations">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Protect Our Culture Page -->
+        <div class="page" id="protectPage" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Protect Our Culture</h1>
+                    <p>Guidelines for responsible and respectful tourism</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="protection-content">
+                    <section class="guideline-section">
+                        <h2>Why Cultural Protection Matters</h2>
+                        <p>Assam's indigenous communities and heritage sites are fragile ecosystems that require our respect and protection. Irresponsible tourism can lead to:</p>
+                        <ul>
+                            <li>Cultural erosion and loss of traditional practices</li>
+                            <li>Environmental degradation of sacred sites</li>
+                            <li>Displacement of local communities</li>
+                            <li>Commercialization of sacred traditions</li>
+                        </ul>
+                    </section>
+
+                    <section class="guideline-section">
+                        <h2>Essential Guidelines for Visitors</h2>
+                        <div class="dos-donts">
+                            <div class="dos">
+                                <h3><i class="fas fa-check-circle"></i> Do's</h3>
+                                <ul>
+                                    <li>Always seek permission before entering tribal areas</li>
+                                    <li>Respect local customs, traditions, and religious practices</li>
+                                    <li>Hire local guides who understand cultural protocols</li>
+                                    <li>Ask permission before taking photographs of people</li>
+                                    <li>Dress modestly, especially in religious places</li>
+                                    <li>Learn basic phrases in local languages</li>
+                                    <li>Support local businesses and artisans</li>
+                                    <li>Leave no trace - carry your waste back</li>
+                                </ul>
+                            </div>
+                            <div class="donts">
+                                <h3><i class="fas fa-times-circle"></i> Don'ts</h3>
+                                <ul>
+                                    <li>Don't enter restricted areas without proper authorization</li>
+                                    <li>Don't touch or disturb religious artifacts</li>
+                                    <li>Don't make loud noises near sacred sites</li>
+                                    <li>Don't offer money directly to children</li>
+                                    <li>Don't litter or damage natural surroundings</li>
+                                    <li>Don't exploit local communities for photography</li>
+                                    <li>Don't purchase items made from endangered species</li>
+                                    <li>Don't disrespect local food customs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="guideline-section">
+                        <h2>Photography Ethics</h2>
+                        <div class="ethics-grid">
+                            <div class="ethic-card">
+                                <i class="fas fa-camera"></i>
+                                <h4>Always Ask Permission</h4>
+                                <p>Never photograph people, especially elders or religious ceremonies, without explicit consent</p>
+                            </div>
+                            <div class="ethic-card">
+                                <i class="fas fa-ban"></i>
+                                <h4>No Intrusive Photography</h4>
+                                <p>Avoid using flash in sacred places or when photographing people</p>
+                            </div>
+                            <div class="ethic-card">
+                                <i class="fas fa-share-alt"></i>
+                                <h4>Respect Privacy</h4>
+                                <p>Don't share photos of individuals without their permission, especially online</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="guideline-section">
+                        <h2>Local Guide Importance</h2>
+                        <p>Hiring local guides ensures:</p>
+                        <ul class="guide-benefits">
+                            <li><strong>Cultural Sensitivity:</strong> Guides understand local customs and can explain appropriate behavior</li>
+                            <li><strong>Community Support:</strong> Direct economic benefit to local families</li>
+                            <li><strong>Authentic Experience:</strong> Access to genuine cultural interactions</li>
+                            <li><strong>Safety:</strong> Knowledge of safe routes and local protocols</li>
+                            <li><strong>Conservation:</strong> Guides help monitor and protect sensitive areas</li>
+                        </ul>
+                        <div class="guide-contact">
+                            <h4>Contact Local Guide Services</h4>
+                            <p>Many destinations have certified local guides who can enhance your experience while ensuring cultural respect.</p>
+                            <button class="btn btn-primary" id="requestGuideBtn">Request Local Guide Information</button>
+                        </div>
+                    </section>
+
+                    <section class="visitor-pledge">
+                        <h2>Tourist Responsibility Pledge</h2>
+                        <div class="pledge-content">
+                            <p>By visiting Assam's cultural and natural sites, I pledge to:</p>
+                            <ul>
+                                <li>Respect all local customs and traditions</li>
+                                <li>Minimize my environmental impact</li>
+                                <li>Support local communities through responsible tourism</li>
+                                <li>Act as a guardian of Assam's heritage</li>
+                            </ul>
+                            <button class="btn btn-success" id="takePledge">I Take This Pledge</button>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div class="page" id="reportsPage" style="display: none;">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Community Reports</h1>
+                    <p>View submitted reports of cultural or environmental concerns</p>
+                </div>
+            </div>
+            <div class="container">
+                <div class="reports-controls">
+                    <div class="filter-options">
+                        <button class="filter-btn active" data-filter="all">All Reports</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="reviewed">Reviewed</button>
+                    </div>
+                    <button class="btn btn-primary" id="newReportBtn">
+                        <i class="fas fa-plus"></i> Submit New Report
+                    </button>
+                </div>
+                <div class="reports-list" id="reportsList">
+                    <!-- Populated by JavaScript -->
+                </div>
+                <div class="future-scope">
+                    <h3>Future Integration Scope</h3>
+                    <p>This platform aims to connect with:</p>
+                    <ul>
+                        <li>State Forest Department for environmental violations</li>
+                        <li>Archaeological Survey of India for heritage protection</li>
+                        <li>Local NGOs working on tribal welfare</li>
+                        <li>Government tourism authorities for sustainable development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
+    <script src="scripts/config.js"></script>
+    <script src="scripts/data.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
